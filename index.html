@@ -61,7 +61,7 @@
       <li class="logo">
         <a id="logo-container" aria-label="Navigate to the beginning of the page" href="#intro"
           class="brand-logo grey-blue-text">
-          <img src="/assets/img/SY_sq.jpg" class="circle img-responsive profile-pic" alt="avatar">
+          <img src="/assets/img/SY_sq.jpg" class="circle img-responsive profile-pic" alt="avatar" draggable="false">
         </a>
       </li>
 
@@ -373,6 +373,14 @@
   <!-- Materialize - Compiled and minified JavaScript-->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.95.3/js/materialize.min.js"></script>
   <script>
+    // Block right-click / drag-save on images
+    document.addEventListener('contextmenu', function (e) {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('dragstart', function (e) {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    });
+
     // Materialize - Initializers
     $(document).ready(function () {
       $(".scrollspy").scrollSpy()
